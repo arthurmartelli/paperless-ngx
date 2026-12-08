@@ -678,6 +678,32 @@ followed by the normalized actual header name.
 
     Defaults to "HTTP_REMOTE_USER".
 
+#### [`PAPERLESS_OIDC_ACCESS_TOKEN_ISSUERS=<comma-separated-list>`](#PAPERLESS_OIDC_ACCESS_TOKEN_ISSUERS) {#PAPERLESS_OIDC_ACCESS_TOKEN_ISSUERS}
+
+: Lets the API accept OIDC access tokens from these issuers, sent as
+`Authorization: Bearer <token>`. A request carrying one acts as the
+existing, active user whose username is in the token's
+[`PAPERLESS_OIDC_ACCESS_TOKEN_USERNAME_CLAIM`](#PAPERLESS_OIDC_ACCESS_TOKEN_USERNAME_CLAIM);
+no user is ever created. This is for services that act on a user's
+behalf with the token that user signed in to them with, such as an MCP
+server. The token must be a JWT, signed with a key from the issuer's
+discovery document (`<issuer>/.well-known/openid-configuration`).
+
+    !!! warning
+
+        Any token from a listed issuer is accepted, whichever client it
+        was issued to, so list only issuers whose clients you trust to
+        act for your users. Some providers, such as authentik, give each
+        application its own issuer.
+
+    Defaults to none, which disables this feature.
+
+#### [`PAPERLESS_OIDC_ACCESS_TOKEN_USERNAME_CLAIM=<str>`](#PAPERLESS_OIDC_ACCESS_TOKEN_USERNAME_CLAIM) {#PAPERLESS_OIDC_ACCESS_TOKEN_USERNAME_CLAIM}
+
+: The access token claim that holds the Paperless username.
+
+    Defaults to "preferred_username".
+
 #### [`PAPERLESS_LOGOUT_REDIRECT_URL=<str>`](#PAPERLESS_LOGOUT_REDIRECT_URL) {#PAPERLESS_LOGOUT_REDIRECT_URL}
 
 : URL to redirect the user to after a logout. This can be used

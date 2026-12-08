@@ -168,6 +168,7 @@ REST_FRAMEWORK = {
         "paperless.auth.PaperlessBasicAuthentication",
         "rest_framework.authentication.TokenAuthentication",
         "rest_framework.authentication.SessionAuthentication",
+        "paperless.auth.OIDCAccessTokenAuthentication",
     ],
     "DEFAULT_VERSIONING_CLASS": "rest_framework.versioning.AcceptHeaderVersioning",
     "DEFAULT_VERSION": "10",  # match src-ui/src/environments/environment.prod.ts
@@ -424,6 +425,14 @@ def _parse_remote_user_settings() -> str:
 
 
 HTTP_REMOTE_USER_HEADER_NAME = _parse_remote_user_settings()
+
+# OIDC access tokens from these issuers sign API requests in as the existing
+# user their username claim names.
+OIDC_ACCESS_TOKEN_ISSUERS = get_list_from_env("PAPERLESS_OIDC_ACCESS_TOKEN_ISSUERS")
+OIDC_ACCESS_TOKEN_USERNAME_CLAIM = os.getenv(
+    "PAPERLESS_OIDC_ACCESS_TOKEN_USERNAME_CLAIM",
+    "preferred_username",
+)
 
 # X-Frame options for embedded PDF display:
 X_FRAME_OPTIONS = "SAMEORIGIN"
